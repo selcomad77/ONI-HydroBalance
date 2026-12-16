@@ -1,0 +1,12 @@
+/dist/
+/verification.csv
+/tests/replay/*.txt
+**/__pycache__/
+*.dll
+*.pdb
+*.sav
+*.log
+*.zip
+.vs/
+.idea/
+/.cli/
