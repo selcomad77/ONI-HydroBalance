@@ -2,6 +2,8 @@
 
 [中文](verification.zh-CN.md) · [Mechanism](technical-analysis.md) · [Baseline counts](baseline.csv) · [Follow-up data](verification.csv)
 
+The in-game observations below were collected with HydroBalance 0.1.1 or without it. Version 0.1.2 was tested against the installed 766861 assemblies and offline replays. No later game build has been verified.
+
 ## Reproduction and controls
 
 The issue reproduced with all mods disabled on Windows, Steam, 180 Hz display. A Thermo Aquatuner cooled aluminum radiant pipes and metal tiles near Sleet Wheat. With irrigation disconnected and drained, stored water mass fell while its temperature barely changed at 1× or 2×. Warm irrigation could raise it. At 3× it cooled visibly.

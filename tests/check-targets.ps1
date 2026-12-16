@@ -1,10 +1,10 @@
-param([string]$Managed, [string]$Source)
+param([string]$Managed, [string[]]$Source)
 $stream=[IO.File]::OpenRead("$Managed/Assembly-CSharp.dll")
 $pe=[System.Reflection.PortableExecutable.PEReader]::new($stream)
 try {
   $md=[System.Reflection.Metadata.PEReaderExtensions]::GetMetadataReader($pe)
   $targets=@{}
-  foreach($match in [regex]::Matches((Get-Content $Source -Raw),'HarmonyPatch\(typeof\((\w+)\),\s*"(\w+)"\)')){
+  foreach($match in [regex]::Matches(((Get-Content -LiteralPath $Source -Raw) -join [Environment]::NewLine),'HarmonyPatch\(typeof\((\w+)\),\s*"(\w+)"\)')){
       $targets[$match.Groups[1].Value+'.'+$match.Groups[2].Value]=0
   }
   foreach($id in $md.TypeDefinitions){

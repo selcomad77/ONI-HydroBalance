@@ -2,14 +2,18 @@
 
 [English](README.md) · [技术分析](docs/technical-analysis.zh-CN.md) · [实验报告](docs/verification.zh-CN.md)
 
-这是两个独立的《缺氧》Mod，适用于 **Windows 版 U60-766861**。在种植冰霜小麦的液培砖里，存水可能在一、二倍速下几乎不降温，切到三倍速后又明显降温。日志显示，模拟引擎刚报告的温度变化有时会在下一次同步中消失。
+这是两个独立的《缺氧》Mod，已在 **Windows 版 U60-766861** 上测试。在种植冰霜小麦的液培砖里，存水可能在一、二倍速下几乎不降温，切到三倍速后又明显降温。日志显示，模拟引擎刚报告的温度变化有时会在下一次同步中消失。
 
 | Mod | 功能 | 使用场景 |
 | --- | --- | --- |
-| [HydroBalance 0.1.1](src/HydroBalance/Balance.cs) | 根据延迟返回的热量修正液培砖内水和泥土的温度 | 在存档副本中试用临时修复 |
+| [HydroBalance 0.1.2](src/HydroBalance/Balance.cs) | 根据延迟返回的热量修正液培砖内水和泥土的温度 | 在存档副本中试用临时修复 |
 | [HydroTrace 0.1.0](src/HydroTrace/Trace.cs) | 记录选中液培砖的质量、温度、换热量及消息顺序 | 短时间诊断 |
 
-**实验版本。** HydroBalance 只在构建号 766861 上运行。HydroTrace 使用非托管指针读取原生模拟数据，未设置最高构建号保护，请仅在已验证的版本使用。游戏更新后，请先停用两个 Mod，等待兼容性确认。两者互不依赖。本项目由玩家独立维护，希望官方后续更新能解决原版问题。
+[Steam 创意工坊订阅](https://steamcommunity.com/sharedfiles/filedetails/?id=3857382229) · [反馈问题](https://github.com/selcomad77/ONI-HydroBalance/issues)
+
+**HydroBalance 仍为实验版。** 最低构建号为 766861。后续版本只要通过启动时的方法、字段和模拟数据布局检查，就可以加载补丁。检查失败时会跳过补丁，并在 Player.log 中记录原因。检查无法识别所有模拟时序变化或官方修复。如果更新后发生异常，请先停用并反馈游戏版本、启用的模组和复现步骤。请勿同时启用本地版和工坊版。
+
+**HydroTrace 是独立可选的诊断工具。** 它使用非托管指针读取原生模拟数据，未设置最高构建号保护，请仅在已验证的版本使用。本项目由玩家独立维护。
 
 ## 构建和安装
 
@@ -41,6 +45,12 @@ python tools/verify_live.py path/to/trace.csv
 ~~~
 
 第一条命令汇总原始返回值。修复生效时原始温度依然可能回跳。第二条命令核对本轮写入结束后的温度，在当前目录新建 verification.csv。请从可写且没有同名文件的目录运行。脚本要求完整连续地跟踪同一份水和泥土，且每次同步只处理一帧。详见[实验边界](docs/verification.zh-CN.md)。
+
+构建完成后，在新的 PowerShell 进程中使用同一个 Managed 路径运行兼容性测试。脚本会让编译后的检查逻辑读取本机游戏程序集，并验证九种不匹配情况。
+
+~~~powershell
+./tests/compatibility.ps1 -Managed 'C:\游戏安装路径\OxygenNotIncluded\OxygenNotIncluded_Data\Managed'
+~~~
 
 ## 离线测试
 

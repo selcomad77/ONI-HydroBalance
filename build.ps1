@@ -19,7 +19,7 @@ foreach ($name in 'HydroBalance','HydroTrace') {
     $out = Join-Path $PSScriptRoot "dist/$name"
     New-Item -ItemType Directory -Force -Path $out | Out-Null
     $files = @(Get-ChildItem -LiteralPath $src -Filter '*.cs' -File | Select-Object -ExpandProperty FullName)
-    & "$PSScriptRoot/tests/check-targets.ps1" -Managed $Managed -Source $files[0]
+    & "$PSScriptRoot/tests/check-targets.ps1" -Managed $Managed -Source $files
     dotnet $csc /nologo /nostdlib /target:library /unsafe /optimize+ /deterministic "/out:$out/$name.dll" @refs @files
     if ($LASTEXITCODE) { throw "Failed to build $name" }
     Copy-Item -LiteralPath "$src/mod.yaml","$src/mod_info.yaml" -Destination $out

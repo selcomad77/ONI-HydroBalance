@@ -24,6 +24,10 @@ A zero-duration request can process messages and refresh the returned data witho
 
 At a constant 180 FPS the [timing model](../tools/schedule.py) predicts frequent zero-duration requests at 1× and 2× and none at 3×. Variable frame times, pauses and logging change this distribution. Monitor refresh rate alone does not determine the sequence.
 
+## Startup checks in 0.1.2
+
+[Compatibility.cs](../src/HydroBalance/Compatibility.cs) checks the eight patch targets before installing Harmony hooks. It also checks the members used to read and write temperature, the enum constants compiled into the mod and the 64-bit managed layouts used at the simulation boundary. The checked frame prefix ends at byte 328. An appended frame field is allowed, but the 8-byte chunk stride and the 12-byte update message must match. This avoids a build-number lock without claiming support for untested scheduling changes.
+
 ## Workaround
 
 [Balance.cs](../src/HydroBalance/Balance.cs) tracks existing water and dirt chunks by simulation handle. It records the last absolute temperature sent during a tracked operation. If water arrives, the game mixes it before consumption. In the next synchronization the mod reads the signed heat Q from the returned chunk and computes

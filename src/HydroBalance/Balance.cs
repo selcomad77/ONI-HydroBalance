@@ -5,22 +5,6 @@ using UnityEngine;
 
 namespace HydroBalance
 {
-    public sealed class Entry : KMod.UserMod2
-    {
-        public override void OnLoad(Harmony h)
-        {
-            // A compile-time reference to the const would silently defeat the build check.
-            var field = typeof(KleiVersion).GetField("ChangeList");
-            if (field == null || !field.IsLiteral || Convert.ToUInt32(field.GetRawConstantValue()) != 766861u)
-            {
-                Debug.LogWarning("[HydroBalance] unsupported build, patches skipped");
-                return;
-            }
-            base.OnLoad(h);
-            Debug.Log("[HydroBalance] experimental 0.1.1 ready");
-        }
-    }
-
     [HarmonyPatch]
     internal static class Balance
     {
